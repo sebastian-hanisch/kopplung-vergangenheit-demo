@@ -60,7 +60,7 @@ Alle Zahlen gelten für den **Heat-bath auf dem Hard-Core-Ring mit gerader Platz
 | Falle (b): neue Zufallszahlen je Runde | Exakter Abstand von π: n = 8, λ = 2: 0,0097; n = 4, λ = 1: 0,0310; über alle 28 Zeilen 0,0005 bis 0,060. n = 8, λ = 2, 20 000 Läufe: TV(sim, π) = 0,0217 und 0,0207 bei Rauschgrenze 0,0274: **nicht nachweisbar**; sichtbar erst über 100 000 Läufen (in 16 von 28 Zeilen auch dann nicht). |
 | Lehrbuch-Kette {0, 1, 2} | Exakt mit Brüchen: d(1) = 1/3, d(2) = 1/6, d(3) = 1/12; d̄(t) = 2⁻ᵗ; P(τ > k) = 2·d̄(k) für k ≥ 2; E[τ] = 3. Richtige Variante 1/3 je Zustand; (b) 0,4272 / 0,1457 / 0,4272 (TV 0,1877); (a) 0,5 / 0 / 0,5 (TV 1/3). Handlauf: Kosten 1 + 2 + 4 = 7 Schritte. |
 | Ring n = 4, λ = 1 (von Hand) | 7 Belegungen, π = 1/7; t_mix(1/4) = 12, T_mix(1/e) = 16; E[τ] = 135/7; P(T* = 4) = 1/64 (von 4 096 Ausgangsfolgen lassen genau 64 oben und unten nach 4 Schritten zusammenfallen); E[T*] = 27,10, E[Kosten] = 53,20. |
-| Metropolis-Standardfunktion | Verletzt die Ordnung: 12 Verletzungen bei 26 Paaren (n = 4), 560 bei 650 (n = 8), Summe über alle Zufallsausgänge. n = 4, Abbildungskette: Ausgabe exakt um TV 1,8·10⁻³ (λ = 2) und 1,5·10⁻³ (λ = 3) von π entfernt. Bei λ = 1 fallen oben und unten aus keinem erreichbaren Paar zusammen (n = 4, 6, 8, 10, 12 aufgezählt). n = 4, λ = 2, 5 000 Läufe: TV 0,0220 und 0,0087 bei Rauschgrenze 0,0286: **nicht nachweisbar**. |
+| Metropolis-Standardfunktion | Verletzt die Ordnung: 12 Verletzungen bei 26 Paaren (n = 4), 560 bei 650 (n = 8), Summe über alle Zufallsausgänge. n = 4, Abbildungskette: Ausgabe exakt um TV 1,8·10⁻³ (λ = 2) und 1,5·10⁻³ (λ = 3) von π entfernt. Bei λ = 1 fallen oben und unten nie zusammen (jeder Schritt ist eine Vertauschung der Zustände, siehe unten; für n = 4, 6, 8, 10, 12 auch aufgezählt). n = 4, λ = 2, 5 000 Läufe: TV 0,0220 und 0,0087 bei Rauschgrenze 0,0286: **nicht nachweisbar**. |
 | Schranken | E[τ] < 2·T_mix(1 + ln n) in 23 von 23 Zeilen mit T_mix (n ≤ 10; die Schranke liegt 3,9- bis 5,5-mal über E[τ]); d(t) ≤ d̄(t) ≤ P(τ > t) ≤ n·d̄(t) auf der Zeitenreihe der vorgerechneten Tail-Werte (Orakel; die Schranken gehören der Nachbar-Demo `kopplung-ketten-demo`). |
 
 ### Tabelle „Zahl → Test“
@@ -87,7 +87,7 @@ Messung dieser README, nicht im Test: die Rechenzeit der Seite (siehe unten).
 ### Befunde und Korrekturen gegenüber der ersten Rechnung
 
 * **Zeilenzahl und Spannweite:** die erste Rechnung nannte 4,43 bis 5,16 über 19 Zeilen (n = 6 bis 12, λ = 0,5 bis 20). Mit dem Raster dieser Demo (28 Zeilen, n = 4 bis 12) sind es **4,02 bis 5,16**; die untere Grenze setzt der kleinste Ring (n = 4, λ = 0,5).
-* **Metropolis mit λ = 1:** die Abbildungskette lief in der ersten Rechnung bis T = 2 048 nicht aus. Die Aufzählung aller erreichbaren Paare zeigt den Grund: es gibt keines mit gleichem oberen und unteren Zustand (n = 4, 6, 8), das Verfahren hielte also nie an. Warum das so ist, ist hier nicht bewiesen, nur aufgezählt.
+* **Metropolis mit λ = 1:** die Abbildungskette lief in der ersten Rechnung bis T = 2 048 nicht aus. Der Grund: bei λ = 1 wird der Vorschlag „umschalten“ immer angenommen, und zweimal Umschalten am selben Platz führt zum Ausgangszustand zurück. Jeder Schritt vertauscht also nur die Zustände (eine Bijektion); zwei verschiedene Zustände, auch oben und unten, bleiben deshalb für jedes n verschieden, und das Verfahren hielte nie an. Die Aufzählung aller erreichbaren Paare zeigt dasselbe (n = 4, 6, 8).
 * **Falle (b):** in der ersten Rechnung war der Fehler bei n = 6, λ = 2 ab R = 100 000 zu sehen; die Neumessung mit SplitMix64 bestätigt das (n = 6, λ = 2: ab 100 000; n = 8, λ = 2: nicht innerhalb der Stufen bis 100 000). Die Definition der Rauschgrenze ist hier einheitlich Mittel plus vier Standardabweichungen (die erste Rechnung nahm für „sichtbar ab“ das 99-%-Quantil).
 * **Zufalls-Seeds:** die Läufe der ersten Rechnung benutzten den numpy-Zufall; die Bänder dieser README sind mit SplitMix64 an zwei Zufalls-Seeds neu gemessen und liegen in derselben Größenordnung.
 * **Abbildungskette:** Ausgabe-Abstand von π jetzt 2,8·10⁻¹⁷ (λ = 1) und 1,8·10⁻¹⁶ (λ = 2) gegenüber 4·10⁻¹⁷ und 1·10⁻¹⁶: Unterschiede der Rundung, beide an der Rechengenauigkeit.
@@ -100,7 +100,7 @@ Dieselbe Tabelle steht in der App unter „🚧 Wo die Annahmen enden“ (ein Te
 | Annahme | Was passiert, wenn sie verletzt ist |
 |---|---|
 | **Ausgedachtes Modell:** Stellplätze im Ring, keine zwei benachbarten belegt | Es gibt keine reale Datenquelle und keine Aussage über einen Betrieb. Den Sampler braucht man auf dem Ring nicht: seine Verteilung ist per Transfermatrix exakt lösbar, die Seite benutzt das als Orakel. |
-| **Gerade Platzzahl n** (die Ordnung braucht eine Zweifärbung des Rings) | Bei ungeradem n gibt es diese Ordnung nicht; das Sandwich aus oben und unten ginge dort nicht, man bräuchte eine andere Ordnung, eine andere Kette (Drei-Werte-Kette, Levin/Peres/Wilmer, Kapitel 25, nach dem Quellenbericht) oder ein anderes Verfahren; das ist hier **nicht** umgesetzt. |
+| **Gerade Platzzahl n** (die Ordnung braucht eine Zweifärbung des Rings) | Bei ungeradem n gibt es diese Ordnung nicht; das Sandwich aus oben und unten ginge dort nicht, man bräuchte eine andere Ordnung, eine andere Kette (Drei-Werte-Kette, Levin/Peres/Wilmer, Abschnitt 25.4) oder ein anderes Verfahren; das ist hier **nicht** umgesetzt. |
 | **Heat-bath als Aktualisierungsfunktion** (erhält die Ordnung) | Die Metropolis-Standardfunktion erhält sie nicht; das Sandwich ist dann nicht exakt (Abschnitt „Wann geht das Sandwich?“, n = 4: exakt um TV 1,8·10⁻³ bei λ = 2 neben π). |
 | **Zufallszahlen der älteren Runden wiederverwendet** | Vorwärts anhalten oder neue Zufallszahlen je Runde machen die Ausgabe nicht exakt (Experiment 4); der Fehler von (b) ist bei n = 8, λ = 2 in 5 000 Läufen nicht zu sehen (sichtbar erst über 100 000 Läufen). |
 | **Zähleinheit Schritte, beide Extremketten gemeinsam einmal gezählt** | Als Platzaktualisierungen sind es doppelt so viele; Propp/Wilson setzen laut Quellenbericht 2T Operationen je Versuch an. Zahlen aus der Literatur sind nur nach Umrechnung vergleichbar. |
@@ -112,7 +112,7 @@ Weitere Grenzen:
 * **Keine Aussage über Entscheidungen im Betrieb:** in den gelesenen Quellen steht keine Messung, dass MCMC im Betrieb bessere Entscheidungen liefert.
 * **Plattform:** die vorgerechneten Zahlen stammen aus Windows, Python 3.14.6, numpy 2.5.3, scipy 1.18.1; Fließkommaverteilungen sind Bänder (relativ 10⁻⁹), Ganzzahlen und Brüche plattformfest.
 * **Rechenzeit der Seite:** Messung dieser README, nicht im Test (AppTest, Module geladen, Windows, Rechner unter Last, ein Lauf je Einstellung): Standardfall (n = 8, λ = 2, 2 000 Läufe) 0,2 Sekunden; von acht gemessenen Einstellungen mit 5 000 angefragten Läufen die langsamsten n = 12, λ = 2 mit 1,7 und n = 12, λ = 10 mit 1,4 Sekunden (das Rechenbudget kürzt die Läufe), alle übrigen unter 1 Sekunde; der erste Aufruf nach dem Start braucht durch das Laden von Streamlit, Plotly und scipy einige Sekunden länger (6 Sekunden im Test). Auf Streamlit Cloud nicht gemessen.
-* **Quellenstand:** Levin/Peres/Wilmer Kapitel 25 und Propp/Wilson 1996 (Vorabdruck) sind nur über die Wiedergabe in einem Quellenbericht gelesen (Lesestufe von Propp/Wilson nicht abschließend geklärt); Satznummern und Seiten sind dort entnommen. Nicht gelesen: Norris, Robert/Casella, Wilson 1996 (Spannbäume), Häggström/Nelander, Huber.
+* **Quellenstand:** Levin/Peres/Wilmer (2. Aufl.), Kapitel 25 (von Propp und Wilson) und Beispiel 22.10 sind an den Stellen gelesen. Propp/Wilson 1996 (Vorabdruck) ist nur über die Wiedergabe in einem Quellenbericht gelesen (Lesestufe nicht abschließend geklärt); Satznummern und Seiten dieser Arbeit sind dort entnommen. Nicht gelesen: Norris, Robert/Casella, Wilson 1996 (Spannbäume), Häggström/Nelander, Huber.
 
 ## Verifikation
 
@@ -122,7 +122,7 @@ Weitere Grenzen:
 * **Eigenschaften** (`tests/test_eigenschaften_kopplung_vergangenheit.py`): der Bitstrom bestimmt die Ausgabe (andere Rundenfolge, dieselbe Ausgabe), neue Zufallszahlen ändern sie, T* ≥ n, Ordnung erhalten (Heat-bath) beziehungsweise verletzt (Metropolis), Drehinvarianz, Reihenfolge unabhängiger Läufe, Ausgabe ist eine unabhängige Menge.
 * **Vorgerechnete Zahlen** (`tests/test_frozen.py`): kleine Zellen gleich der Neurechnung, Datei vollständig und in sich stimmig; große Zellen und Abbildungsketten mit `python tools/kpv_make_exact.py --check [--maps] [--lang]`.
 * **Verdikte** als reine Funktionen (`tests/test_verdicts.py`), Randfälle (`tests/test_edge_cases.py`), Claims (`tests/test_claims.py`), Presets, Layout (Schnellstart oben in der Seitenleiste, fester Kopf, aktives Preset hervorgehoben, jeder Regler hebt die Markierung auf; die Regler der Experimente stehen im Hauptbereich), AppTest-Rauchtest, Footer, Laufzeit-Importe.
-* **Testzahl:** 172 Tests (`pytest tests`).
+* **Testzahl:** 173 Tests (`pytest tests`).
 
 ## Dateistruktur
 
@@ -151,7 +151,7 @@ Weitere Grenzen:
 
 ## Bewusst nicht umgesetzt
 
-* **Ungerades n mit der Drei-Werte-Kette** (Levin/Peres/Wilmer, Kapitel 25, nach dem Quellenbericht): würde eigenen Code und eigene Messungen verlangen; die App nennt es nur.
+* **Ungerades n mit der Drei-Werte-Kette** (Levin/Peres/Wilmer, Abschnitt 25.4): würde eigenen Code und eigene Messungen verlangen; die App nennt es nur.
 * **Eine monotone Aktualisierungsfunktion für Metropolis:** ob es eine gibt, ist nicht untersucht.
 * **Große λ und n > 12:** die exakte Paarkette ist nur für das Raster gerechnet; eine Probe mit λ = 100 und n = 16 hätte nach der Rechnung „fünf Mischzeiten“ rund 3·10⁵ Schritte gekostet (nicht gemessen, nicht behauptet).
 * **Offline-Fragen** (Kosten bei unbekannter Länge der längsten Kette): die Schranke O(t_mix log H) aus Levin/Peres/Wilmer wird nur zitiert, nicht gemessen.

@@ -50,6 +50,15 @@ def test_metropolis_default_function_violates_the_order_counts():
     assert RG.order_violations(RG.hard_core_ring(8, 2.0, "metro")) == (560, 650)
 
 
+def test_metropolis_lambda_1_every_step_is_a_permutation_of_the_states():
+    """Bei λ = 1 ist jeder Schritt eine Vertauschung der Zustände: zwei verschiedene Zustände (auch oben und unten) fallen deshalb nie zusammen."""
+    for n in (4, 6, 8, 10, 12):
+        s = RG.hard_core_ring(n, 1.0, "metro")
+        assert s.p == 1.0                                    # die Münze „Zahl“ kommt nie vor
+        for v in range(n):
+            assert sorted(s.PHI[2 * v + 1].tolist()) == list(range(s.N)), (n, v)
+
+
 def test_rotation_by_two_sites_leaves_the_exact_variant_a_distribution_invariant():
     """Drehung des Rings um 2 Plätze lässt die Verteilung der Abwandlung (a) und π unverändert; die beiden Gipfel treten gleich oft auf."""
     for n, lam in ((6, 2.0), (8, 2.0), (8, 0.5)):

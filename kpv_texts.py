@@ -29,7 +29,7 @@ ANNAHMEN_MARKDOWN = """
 | Annahme | Was passiert, wenn sie verletzt ist |
 |---|---|
 | **Ausgedachtes Modell:** Stellplätze im Ring, keine zwei benachbarten belegt | Es gibt keine reale Datenquelle und keine Aussage über einen Betrieb. Den Sampler braucht man auf dem Ring nicht: seine Verteilung ist per Transfermatrix exakt lösbar, die Seite benutzt das als Orakel. |
-| **Gerade Platzzahl n** (die Ordnung braucht eine Zweifärbung des Rings) | Bei ungeradem n gibt es diese Ordnung nicht; das Sandwich aus oben und unten ginge dort nicht, man bräuchte eine andere Ordnung, eine andere Kette (Drei-Werte-Kette, Levin/Peres/Wilmer, Kapitel 25, nach dem Quellenbericht) oder ein anderes Verfahren; das ist hier **nicht** umgesetzt. |
+| **Gerade Platzzahl n** (die Ordnung braucht eine Zweifärbung des Rings) | Bei ungeradem n gibt es diese Ordnung nicht; das Sandwich aus oben und unten ginge dort nicht, man bräuchte eine andere Ordnung, eine andere Kette (Drei-Werte-Kette, Levin/Peres/Wilmer, Abschnitt 25.4) oder ein anderes Verfahren; das ist hier **nicht** umgesetzt. |
 | **Heat-bath als Aktualisierungsfunktion** (erhält die Ordnung) | Die Metropolis-Standardfunktion erhält sie nicht; das Sandwich ist dann nicht exakt (Abschnitt „Wann geht das Sandwich?“, n = 4: exakt um TV 1,8·10⁻³ bei λ = 2 neben π). |
 | **Zufallszahlen der älteren Runden wiederverwendet** | Vorwärts anhalten oder neue Zufallszahlen je Runde machen die Ausgabe nicht exakt (Experiment 4); der Fehler von (b) ist bei n = 8, λ = 2 in 5 000 Läufen nicht zu sehen (sichtbar erst über 100 000 Läufen). |
 | **Zähleinheit Schritte, beide Extremketten gemeinsam einmal gezählt** | Als Platzaktualisierungen sind es doppelt so viele; Propp/Wilson setzen laut Quellenbericht 2T Operationen je Versuch an. Zahlen aus der Literatur sind nur nach Umrechnung vergleichbar. |
@@ -38,7 +38,7 @@ ANNAHMEN_MARKDOWN = """
 """
 
 LEHRBUCH_INTRO = """
-Die Lehrbuch-Kette (Levin/Peres/Wilmer, Kapitel 25, Bemerkung zum Gegenbeispiel, und Propp/Wilson 1996, nach dem Quellenbericht) hat nur drei Zustände {0, 1, 2}: bei Kopf geht es um eins hinauf (höchstens bis 2), bei Zahl um eins hinunter
+Die Lehrbuch-Kette (Levin/Peres/Wilmer, Kapitel 25, Bemerkung zum Gegenbeispiel; bei Propp/Wilson 1996 nach dem Quellenbericht) hat nur drei Zustände {0, 1, 2}: bei Kopf geht es um eins hinauf (höchstens bis 2), bei Zahl um eins hinunter
 (höchstens bis 0), jede Münze mit Wahrscheinlichkeit 1/2. Die stationäre Verteilung ist 1/3 je Zustand. Sie hat keine Kulisse; ihr Zweck ist, dass sich **jede** Zahl von Hand nachrechnen lässt.
 """
 
@@ -75,21 +75,21 @@ Das ist eine Funktion von $x$ **und** den Zufallszahlen, nicht nur eine Übergan
 
 $$X = F_{-T^*}^{0}(\hat 0) = F_{-T^*}^{0}(\hat 1), \qquad T^* = \min\{T \in \{1, 2, 4, \dots\} : F_{-T}^{0}(\hat 0) = F_{-T}^{0}(\hat 1)\}.$$
 
-Wegen der Monotonie ist $F_{-T}^{0}(\hat 0) \preceq F_{-T}^{0}(x) \preceq F_{-T}^{0}(\hat 1)$ für jeden Zustand $x$; sind beide Ränder gleich, ist $F_{-T}^{0}$ konstant. Dann gilt $X \sim \pi$ (Beweisidee: $X$ ist der Grenzwert $F_{-\infty}^{0}$ der seit unendlich langer Zeit laufenden Kette; Satz nach Propp/Wilson, Levin/Peres/Wilmer Kapitel 25, nach dem Quellenbericht; hier nicht neu bewiesen).
+Wegen der Monotonie ist $F_{-T}^{0}(\hat 0) \preceq F_{-T}^{0}(x) \preceq F_{-T}^{0}(\hat 1)$ für jeden Zustand $x$; sind beide Ränder gleich, ist $F_{-T}^{0}$ konstant. Dann gilt $X \sim \pi$ (Beweisidee: $X$ ist der Grenzwert $F_{-\infty}^{0}$ der seit unendlich langer Zeit laufenden Kette; Satz nach Propp/Wilson, nachgelesen in Levin/Peres/Wilmer, Abschnitt 25.3; hier nicht neu bewiesen).
 Die Zufallsausgänge der Zeiten $-1, \dots, -T^*/2$ müssen in allen Runden dieselben sein.
 
 **Kosten.** Mit den Rundenlängen $T_1 < T_2 < \cdots < T_J = T^*$ ist $K = \sum_{j=1}^{J} T_j$; bei $T_1 = 1$ und Verdoppeln ist $K = 2T^* - 1$. Es gilt $T^* \ge n$, weil jeder Platz einmal gezogen werden muss (oben und unten unterscheiden sich an jedem Platz).
-Eigene Nachrechnung in diesem Modell: $P(T^* \le T) = P(\tau \le T)$ (die Aktualisierungen sind unabhängig und gleich verteilt); daraus folgt $E[K] = \sum_j T_j \, P(T^* = T_j)$ aus der Paarkette (Matrix über die Paare (oben, unten)).
+Eigene Nachrechnung in diesem Modell: $P(T^* \le T) = P(\tau \le T)$ für jede Rundenlänge $T$ der Folge (die Aktualisierungen sind unabhängig und gleich verteilt); daraus folgt $E[K] = \sum_j T_j \, P(T^* = T_j)$ aus der Paarkette (Matrix über die Paare (oben, unten)).
 Orakel der Seite: $d(t) \le \bar d(t) \le P(\tau > t) \le n \, \bar d(t)$ (Propp/Wilson Satz 5 mit Kettenlänge $\ell = n$, nach dem Quellenbericht, hier numerisch geprüft).
 
 **Gewöhnliche Kette gegen Verfahren.** Je effektiv unabhängige Probe einer stationär gestarteten Kette braucht man $\tau_{\mathrm{int}} = \sigma^2 / \mathrm{Var}_\pi(f)$ Schritte mit $\sigma^2 = \sum_{j \ge 2} c_j^2 \, (1+\lambda_j)/(1-\lambda_j)$ (exakt aus der Spektralzerlegung; $\lambda_j$ Eigenwerte der Übergangsmatrix, $c_j$ die Anteile von $f$);
 das Verfahren liefert je Lauf eine unabhängige Probe für $E[K]$ Schritte.
 
 **Abwandlungen (beide nicht exakt).** (a) vorwärts rechnen und beim ersten Treffen anhalten: die Ausgabe ist der Zustand beim ersten Treffen und nicht $\pi$-verteilt (der exakte Abstand steht in Experiment 4). (b) Rückschau, aber in jeder Runde neue Zufallsausgänge:
-die Ausgabe ist $\sum_j P(\text{Runde } j \text{ trifft zuerst, im Zustand } s)$ mit unabhängigen Runden, ebenfalls nicht $\pi$ (Levin/Peres/Wilmer, Kapitel 25, Bemerkung zum Gegenbeispiel, nach dem Quellenbericht). Beide Verteilungen sind hier aus der Paarkette exakt gerechnet.
+die Ausgabe ist $\sum_j P(\text{Runde } j \text{ trifft zuerst, im Zustand } s)$ mit unabhängigen Runden, ebenfalls nicht $\pi$ (Levin/Peres/Wilmer, Kapitel 25, Bemerkung zum Gegenbeispiel). Beide Verteilungen sind hier aus der Paarkette exakt gerechnet.
 
 **Zeigt die Formel alles?** Sie beschreibt das Verfahren für den Heat-bath auf dem Ring vollständig (alle Bereiche genannt). Nicht gezeigt sind der vollständige Beweis der Exaktheit (nur skizziert, Quelle genannt), die Spektralzerlegung selbst und die Paarkette (Matrizen über alle Belegungen beziehungsweise alle erreichbaren Paare (oben, unten), siehe `kpv_exact.py`).
 
-**Literatur** (nur so zitiert, wie sie gelesen wurden): Levin, Peres, Wilmer, *Markov Chains and Mixing Times*, 2. Aufl., Kapitel 25 (Wiedergabe im Quellenbericht); Propp, Wilson, *Exact sampling with coupled Markov chains and applications to statistical mechanics*,
+**Literatur** (nur so zitiert, wie sie gelesen wurden): Levin, Peres, Wilmer, *Markov Chains and Mixing Times*, 2. Aufl., Kapitel 25 und Beispiel 22.10 (an den Stellen gelesen); Propp, Wilson, *Exact sampling with coupled Markov chains and applications to statistical mechanics*,
 Random Structures & Algorithms 9 (1996), Vorabdruck (Wiedergabe im Quellenbericht, Lesestufe nicht abschließend geklärt); Jacob, O'Leary, Atchadé 2020, Abschnitt 6 (gekoppelte Ketten verbessern das Mischen der Einzelketten nicht).
 """

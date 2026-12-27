@@ -4,7 +4,7 @@ Alles hier ist eine Rechnung mit Matrizen und Wahrscheinlichkeitsvektoren, keine
 
 * Übergangsmatrix aus der Aktualisierungsfunktion, Spektralzerlegung (für d(t), d̄(t), t_mix(1/4), T_mix(1/e), Integrierte Autokorrelationszeit);
 * **Paarkette**: oberer und unterer Extremzustand mit denselben Zufallszahlen; ihr Tail P(τ > t) ist zugleich das Gesetz der Rückschau
-  (P(T* <= T) = P(τ <= T), eigene Nachrechnung in diesem Modell, gegen die Abbildungskette geprüft), daraus E[τ], E[T*] und die erwarteten Kosten;
+  (P(T* <= T) = P(τ <= T) für jede Rundenlänge T, eigene Nachrechnung in diesem Modell, gegen die Abbildungskette geprüft), daraus E[τ], E[T*] und die erwarteten Kosten;
 * die exakten Ausgabeverteilungen der beiden falschen Abwandlungen (a) vorwärts am ersten Treffen, (b) frische Zufallszahlen je Runde;
 * **Abbildungskette** (nur n = 4, 7 Zustände): der Zustand der Kette ist die Abbildung G = F_{−T}^0 **aller** Zustände; die Masse wird zu T = 1, 2, 4, ...
   entnommen, sobald G(oben) = G(unten). Das ist das Verfahren selbst, nicht seine Simulation.

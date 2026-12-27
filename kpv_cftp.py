@@ -1,6 +1,6 @@
 """Ziehen aus der Vergangenheit („coupling from the past“, monotone Kopplung): das Verfahren selbst, skalar (mit Weg für die Anzeige) und für viele Läufe zugleich.
 
-Verfahren (Levin/Peres/Wilmer, Kapitel 25, und Propp/Wilson 1996, beide nach dem Quellenbericht): Zu jeder **Zeit −j** gehört **ein** Zufallsausgang
+Verfahren (Levin/Peres/Wilmer, Kapitel 25; Propp/Wilson 1996 nach dem Quellenbericht): Zu jeder **Zeit −j** gehört **ein** Zufallsausgang
 (Platz, Münze), der für alle Runden gilt. Runde mit Rückschau T: oberer und unterer Extremzustand starten zur Zeit −T und werden mit denselben Zufallsausgängen
 der Zeiten −T, ..., −1 bis zur Zeit 0 aktualisiert. Sind beide gleich, ist der gemeinsame Zustand die **Ausgabe**. Sonst wird die Rückschau vergrößert
 (Standard: verdoppelt, T → 2T): die Zeiten −T−1, ..., −2T bekommen **neue** Zufallsausgänge am älteren Ende, die Zeiten −1, ..., −T **behalten** ihre.

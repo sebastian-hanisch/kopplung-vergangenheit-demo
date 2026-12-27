@@ -9,7 +9,7 @@ verschiedene Zustände angewandt ergeben die gekoppelten Ketten. Ein Zufallsausg
 * Metropolis-Standardfunktion (gleicher Platz, gleiche Zahl u für alle Zustände): Vorschlag „umschalten“, angenommen mit min(1, π(y)/π(x)); die Zahl u
   wird zu einer Münze mit der Wkt. c = min(1, λ, 1/λ): Kopf = umschalten (belegen oder leeren), Zahl = nur der Schritt mit der größeren Annahmewkt. (für λ >= 1:
   nur belegen, für λ < 1: nur leeren). Das ist die Funktion aus der früheren Messung; sie erhält die unten definierte Ordnung **nicht**.
-* Ordnung (nur gerades n; Levin/Peres/Wilmer, Beispiel 22.10, nach dem Quellenbericht): x <= y, wenn die belegten geraden Plätze von x in denen von y
+* Ordnung (nur gerades n; Levin/Peres/Wilmer, Beispiel 22.10): x <= y, wenn die belegten geraden Plätze von x in denen von y
   liegen und die belegten ungeraden Plätze von y in denen von x. Größtes Element „oben“: alle geraden Plätze belegt; kleinstes „unten“: alle ungeraden.
   Rangfunktion h(x) = |gerade| + (n/2 − |ungerade|), Werte 0 bis n.
 
@@ -109,7 +109,7 @@ def hard_core_ring(n: int, lam: float, kind: str = "heat") -> System:
 
 
 def lehrbuch() -> System:
-    """Lehrbuch-Kette auf {0, 1, 2} (Levin/Peres/Wilmer, Bemerkung 25.1; Propp/Wilson 1996, S. 5 f., nach dem Quellenbericht): Kopf: min(x+1, 2), Zahl: max(x−1, 0)."""
+    """Lehrbuch-Kette auf {0, 1, 2} (Levin/Peres/Wilmer, Bemerkung 25.1; Propp/Wilson 1996, S. 5 f., nach dem Quellenbericht zitiert): Kopf: min(x+1, 2), Zahl: max(x−1, 0)."""
     PHI = np.array([[0, 0, 1], [1, 2, 2]], dtype=np.int64)        # Zeile 0: Zahl, Zeile 1: Kopf
     return System(
         name="Lehrbuch-Kette {0, 1, 2}", kind="lehrbuch", n_sites=1, PHI=PHI, p=0.5, top=2, bot=0, pi=np.full(3, 1.0 / 3.0),
